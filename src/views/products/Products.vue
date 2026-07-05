@@ -116,6 +116,7 @@ import Error from '@/components/modal/Error.vue'
 import productApi from '@/shared/api/productApi'
 import productCategoryApi from '@/shared/api/productCategoryApi'
 import { getCategoryIcon } from '@/shared/constants/categoryIcons';
+import { productCategories as mockProductCategories, products as mockProducts } from '@/shared/mockData/products'
 
 export default {
   name: 'ProductsPage',
@@ -183,11 +184,11 @@ export default {
             isFavorite: true 
           }));
         } else {
-          this.bestSellingProducts = [];
+          this.bestSellingProducts = mockProducts.filter(product => product.isFavorite);
         }
       } catch (error) {
         console.error('Failed to fetch favorite products:', error)
-        this.bestSellingProducts = []
+        this.bestSellingProducts = mockProducts.filter(product => product.isFavorite)
       } finally {
         this.isLoading = false
       }
@@ -210,6 +211,9 @@ export default {
           ...category,
           icon: getCategoryIcon(category._id || category.id)
         }))
+        if (this.productCategories.length === 0) {
+          this.productCategories = mockProductCategories
+        }
       } catch (error) {
         this.showErrorModal('Lỗi khi tải danh mục sản phẩm. Vui lòng thử lại sau.')
         // Dữ liệu fallback nếu có lỗi
@@ -225,6 +229,7 @@ export default {
             icon: require('@/assets/images/icons/agriculture/harvest.png')
           }
         ]
+        this.productCategories = mockProductCategories
       } finally {
         this.isLoadingCategories = false
       }
@@ -234,9 +239,9 @@ export default {
     // Lấy sản phẩm mới nhất từ backend
     try {
       const products = await productApi.getAllProducts({ params: { sort: 'created_at' } })
-      this.featuredProducts = products.slice(-6).reverse()
+      this.featuredProducts = products.length > 0 ? products.slice(-6).reverse() : mockProducts.slice(0, 6)
     } catch (e) {
-      this.featuredProducts = []
+      this.featuredProducts = mockProducts.slice(0, 6)
     }
     
     // Lấy sản phẩm bán chạy (isFavorite = true)

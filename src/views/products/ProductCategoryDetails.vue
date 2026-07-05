@@ -221,6 +221,13 @@ import Error from '@/components/modal/Error.vue'
 import productApi from '@/shared/api/productApi'
 import productCategoryApi from '@/shared/api/productCategoryApi'
 import { getCategoryIcon } from '@/shared/constants/categoryIcons'
+import {
+  productCategories as mockProductCategories,
+  products as mockProducts,
+  normalizeProduct,
+  getProductCategoryById,
+  getProductsByCategoryId
+} from '@/shared/mockData/products'
 
 export default {
   name: 'ProductCategoryDetails',
@@ -366,7 +373,19 @@ export default {
       }
       return price
     },
-    
+
+    useMockCategoryFallback() {
+      const mockCategory = getProductCategoryById(this.categoryId)
+
+      if (mockCategory) {
+        this.category = mockCategory
+        this.categoryName = mockCategory.name
+      } else {
+        this.showErrorModal('Danh muc khong ton tai')
+        this.$router.push('/products')
+      }
+    },
+
     async fetchCategory() {
       try {
         // Gọi API thực tế để lấy category theo ID
@@ -383,7 +402,7 @@ export default {
         } else {
           // Nếu không tìm thấy category, redirect về trang products
           this.showErrorModal('Danh mục không tồn tại')
-          this.$router.push('/products')
+          this.useMockCategoryFallback()
         }
       } catch (error) {
         this.showErrorModal('Lỗi khi tải thông tin danh mục. Vui lòng thử lại sau.')
@@ -391,7 +410,7 @@ export default {
         // Fallback: hiển thị thông tin mặc định hoặc redirect
         if (error.response && error.response.status === 404) {
           // Category không tồn tại
-          this.$router.push('/products')
+          this.useMockCategoryFallback()
         } else {
           // Lỗi khác, hiển thị category mặc định
           this.category = {
@@ -426,7 +445,7 @@ export default {
           }))
         } else {
           // Nếu không có sản phẩm nào trong danh mục
-          this.products = []
+          this.products = getProductsByCategoryId(this.categoryId)
         }
         
         this.filteredProducts = [...this.products]
@@ -437,12 +456,16 @@ export default {
         // Fallback: sử dụng sample data nếu API lỗi
         if (error.response && error.response.status === 404) {
           // Danh mục không có sản phẩm
-          this.products = []
-          this.filteredProducts = []
+          this.products = getProductsByCategoryId(this.categoryId)
+          this.filteredProducts = [...this.products]
+          this.applySorting()
         } else {
           // Lỗi khác, sử dụng sample data
           console.warn('Using sample data due to API error')
-          this.products = this.sampleProducts
+          this.products = getProductsByCategoryId(this.categoryId)
+          if (this.products.length === 0) {
+            this.products = mockProducts.map(normalizeProduct)
+          }
           this.filteredProducts = [...this.products]
           this.applySorting()
         }
@@ -466,6 +489,11 @@ export default {
           description: category.description || 'Sản phẩm chất lượng cao từ AgriWeb',
           icon: getCategoryIcon(category._id || category.id)
         }))
+        if (this.relatedCategories.length === 0) {
+          this.relatedCategories = mockProductCategories
+            .filter(category => category._id !== this.categoryId)
+            .slice(0, 4)
+        }
       } catch (error) {
         this.showErrorModal('Lỗi khi tải danh mục liên quan. Vui lòng thử lại sau.')
         // Fallback: hiển thị categories mặc định
@@ -483,6 +511,9 @@ export default {
             icon: require('@/assets/images/icons/agriculture/insect.png')
           }
         ]
+        this.relatedCategories = mockProductCategories
+          .filter(category => category._id !== this.categoryId)
+          .slice(0, 4)
       }
     },
     

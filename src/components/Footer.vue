@@ -7,15 +7,20 @@
           <img src="@/assets/images/logo.png" alt="BVTV Nam Mekong Logo" />
         </div>
         <p class="description">
-          BVTV Nam Mekong - Nhà cung cấp giải pháp bảo vệ thực vật hàng đầu, cam kết mang đến sản phẩm chất lượng cao cho nông nghiệp bền vững.
+          BVTV Nam Mekong - Nhà cung cấp giải pháp bảo vệ thực vật hàng đầu, cam
+          kết mang đến sản phẩm chất lượng cao cho nông nghiệp bền vững.
         </p>
         <div class="social-links">
           <h3>Theo dõi chúng tôi:</h3>
           <div class="social-icons">
-            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-icon"
+              ><i class="fab fa-facebook-f"></i
+            ></a>
             <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
             <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
           </div>
         </div>
       </div>
@@ -39,7 +44,7 @@
           <div class="contact-item">
             <i class="fas fa-map-marker-alt"></i>
             <div>
-              <p>E96 đường 56, KDC 586, Phường Phú Thứ, Quận Cái Răng, TP. Cần Thơ</p>
+              <p>Hưng Phú, Cần Thơ, Việt Nam</p>
             </div>
           </div>
           <div class="contact-item">
@@ -74,13 +79,13 @@
 
 <script>
 export default {
-  name: 'AppFooter'
-}
+  name: "AppFooter",
+};
 </script>
 
 <style scoped>
 .footer {
-  background-color: #2F5435;
+  background-color: #2f5435;
   color: white;
   padding-top: 60px;
 }
@@ -102,7 +107,7 @@ export default {
 .logo {
   background: #fff;
   border-radius: 20px;
-  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.15);
+  box-shadow: 0 4px 24px 0 rgba(0, 0, 0, 0.15);
   padding: 20px 24px;
   display: inline-block;
   margin-bottom: 20px;
@@ -116,10 +121,8 @@ export default {
   margin-bottom: 20px;
   font-size: 18px;
   font-weight: 600;
-  color: #8CC63F;
+  color: #8cc63f;
 }
-
-
 
 .social-links h3 {
   margin-bottom: 20px;
@@ -144,7 +147,7 @@ export default {
 }
 
 .social-icon:hover {
-  background-color: #8CC63F;
+  background-color: #8cc63f;
 }
 
 .footer-links {
@@ -169,11 +172,11 @@ export default {
 .footer-links a::before {
   content: "✓";
   margin-right: 10px;
-  color: #8CC63F;
+  color: #8cc63f;
 }
 
 .footer-links a:hover {
-  color: #8CC63F;
+  color: #8cc63f;
 }
 
 .contact-info {
@@ -193,7 +196,7 @@ export default {
   min-height: 32px;
   width: 32px;
   height: 32px;
-  background-color: #8CC63F;
+  background-color: #8cc63f;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -207,7 +210,7 @@ export default {
   margin: 0 0 5px 0;
   font-size: 14px;
   font-weight: 600;
-  color: #8CC63F;
+  color: #8cc63f;
 }
 
 .contact-item p {
@@ -215,8 +218,6 @@ export default {
   font-size: 16px;
   line-height: 1.4;
 }
-
-
 
 .copyright {
   margin-top: 0;
@@ -245,7 +246,7 @@ export default {
 }
 
 .footer-bottom-links a:hover {
-  color: #8CC63F;
+  color: #8cc63f;
 }
 
 /* Responsive Design */

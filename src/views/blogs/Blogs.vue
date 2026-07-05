@@ -82,6 +82,12 @@ import Calendar from '@/components/Calendar.vue'
 import Error from '@/components/modal/Error.vue'
 import blogApi from '@/shared/api/blogApi'
 import blogCategoryApi from '@/shared/api/blogCategoryApi'
+import {
+  blogCategories as mockBlogCategories,
+  blogs as mockBlogs,
+  formatBlogDate,
+  getBlogsByDate as getMockBlogsByDate
+} from '@/shared/mockData/blogs'
 
 export default {
   name: 'BlogPage',
@@ -152,24 +158,26 @@ export default {
     async fetchBlogs() {
       try {
         const blogs = await blogApi.getAllBlogs()
-        this.blogs = blogs.map(blog => ({
+        const sourceBlogs = blogs.length > 0 ? blogs : mockBlogs
+        this.blogs = sourceBlogs.map(blog => ({
           ...blog,
           date: blog.created_at ? new Date(blog.created_at).toLocaleDateString('vi-VN') : '',
         }))
       } catch (error) {
-        this.blogs = []
+        this.blogs = mockBlogs.map(formatBlogDate)
       }
     },
     async fetchBlogsByDate(date) {
       try {
         const blogs = await blogApi.getBlogsByDate(date)
-        this.blogs = blogs.map(blog => ({
+        const sourceBlogs = blogs.length > 0 ? blogs : getMockBlogsByDate(date)
+        this.blogs = sourceBlogs.map(blog => ({
           ...blog,
           date: blog.created_at ? new Date(blog.created_at).toLocaleDateString('vi-VN') : '',
         }))
       } catch (error) {
         this.showErrorModal('Lỗi khi tải bài viết theo ngày. Vui lòng thử lại sau.')
-        this.blogs = []
+        this.blogs = getMockBlogsByDate(date).map(formatBlogDate)
       }
     },
     showErrorModal(message) {
@@ -183,9 +191,9 @@ export default {
     async fetchCategories() {
       try {
         const categories = await blogCategoryApi.getAllCategories()
-        this.categories = categories
+        this.categories = categories.length > 0 ? categories : mockBlogCategories
       } catch (error) {
-        this.categories = []
+        this.categories = mockBlogCategories
       }
     },
     filterCategory(categoryId) {
