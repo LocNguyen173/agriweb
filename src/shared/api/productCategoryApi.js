@@ -1,4 +1,6 @@
 import axiosInstance from "../utils/axios";
+import { useMockData } from "@/shared/config/mockMode";
+import { productCategories as mockProductCategories } from "@/shared/mockData/products";
 
 const productCategoryApi = {
   /**
@@ -6,6 +8,10 @@ const productCategoryApi = {
    * @returns {Promise} Promise object with product categories data
    */
   getAllCategories: async () => {
+    if (useMockData) {
+      return mockProductCategories;
+    }
+
     try {
       const response = await axiosInstance.get('/api/product-categories');
       return response.data;
@@ -21,6 +27,10 @@ const productCategoryApi = {
    * @returns {Promise} Promise object with product category data
    */
   getCategoryById: async (id) => {
+    if (useMockData) {
+      return mockProductCategories.find(category => category._id === id) || null;
+    }
+
     try {
       const response = await axiosInstance.get(`/api/product-categories/${id}`);
       return response.data;

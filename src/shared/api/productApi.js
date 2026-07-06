@@ -1,4 +1,9 @@
 import axiosInstance from "../utils/axios";
+import { useMockData } from "@/shared/config/mockMode";
+import {
+  products as mockProducts,
+  getProductsByCategoryId,
+} from "@/shared/mockData/products";
 
 const productApi = {
   /**
@@ -7,6 +12,21 @@ const productApi = {
    * @returns {Promise} Promise object with products data
    */
   getAllProducts: async (queryParams = {}) => {
+    if (useMockData) {
+      const params = queryParams.params || queryParams;
+      let products = [...mockProducts];
+
+      if (params.isFavorite === true || params.isFavorite === 'true') {
+        products = products.filter(product => product.isFavorite);
+      }
+
+      if (params.sort === 'created_at') {
+        products.sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
+      }
+
+      return products;
+    }
+
     try {
       // Fix: đảm bảo queryParams được truyền đúng dạng
       const config = queryParams.params ? queryParams : { params: queryParams };
@@ -24,6 +44,10 @@ const productApi = {
    * @returns {Promise} Promise object with product data
    */
   getProductById: async (id) => {
+    if (useMockData) {
+      return mockProducts.find(product => product._id === id) || null;
+    }
+
     try {
       const response = await axiosInstance.get(`/api/products/${id}`);
       return response.data;
@@ -39,6 +63,10 @@ const productApi = {
    * @returns {Promise} Promise object with product data
    */
   getProductByName: async (name) => {
+    if (useMockData) {
+      return mockProducts.find(product => product.name === name) || null;
+    }
+
     try {
       const response = await axiosInstance.get(`/api/products/name/${name}`);
       return response.data;
@@ -54,6 +82,13 @@ const productApi = {
    * @returns {Promise} Promise object with products data
    */
   getProductsByDate: async (date) => {
+    if (useMockData) {
+      const selectedDate = new Date(date).toLocaleDateString('vi-VN');
+      return mockProducts.filter(product => (
+        new Date(product.created_at).toLocaleDateString('vi-VN') === selectedDate
+      ));
+    }
+
     try {
       const response = await axiosInstance.get(`/api/products/date/${date}`);
       return response.data;
@@ -146,6 +181,10 @@ const productApi = {
    * @returns {Promise} Promise object with products data
    */
   getProductsByCategory: async (categoryId) => {
+    if (useMockData) {
+      return getProductsByCategoryId(categoryId);
+    }
+
     try {
       const response = await axiosInstance.get(`/api/products/category/${categoryId}`);
       return response.data;

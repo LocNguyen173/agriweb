@@ -1,4 +1,9 @@
 import axiosInstance from "../utils/axios";
+import { useMockData } from "@/shared/config/mockMode";
+import {
+  blogs as mockBlogs,
+  getBlogsByDate as getMockBlogsByDate,
+} from "@/shared/mockData/blogs";
 
 const blogApi = {
   /**
@@ -7,6 +12,10 @@ const blogApi = {
    * @returns {Promise} Promise object with blogs data
    */
   getAllBlogs: async (queryParams = {}) => {
+    if (useMockData) {
+      return mockBlogs;
+    }
+
     try {
       const response = await axiosInstance.get('/api/blogs/all', queryParams);
       return response.data;
@@ -22,6 +31,10 @@ const blogApi = {
    * @returns {Promise} Promise object with blog data
    */
   getBlogById: async (id) => {
+    if (useMockData) {
+      return mockBlogs.find(blog => blog._id === id || blog.id === id) || null;
+    }
+
     try {
       const response = await axiosInstance.get(`/api/blogs/${id}`);
       return response.data;
@@ -37,6 +50,10 @@ const blogApi = {
    * @returns {Promise} Promise object with blog data
    */
   getBlogByTitle: async (title) => {
+    if (useMockData) {
+      return mockBlogs.find(blog => blog.title === title) || null;
+    }
+
     try {
       const response = await axiosInstance.get(`/api/blogs/title/${title}`);
       return response.data;
@@ -47,6 +64,11 @@ const blogApi = {
   },
 
   getBlogContent: async (id) => {
+  if (useMockData) {
+    const blog = mockBlogs.find(blog => blog._id === id || blog.id === id);
+    return { text: blog ? blog.content : '' };
+  }
+
   try {
     const response = await axiosInstance.get(`/api/blogs/content/${id}`)
     return response.data
@@ -62,6 +84,10 @@ const blogApi = {
    * @returns {Promise} Promise object with blogs data
    */
   getBlogsByDate: async (date) => {
+    if (useMockData) {
+      return getMockBlogsByDate(date);
+    }
+
     try {
       const response = await axiosInstance.get(`/api/blogs/date/${date}`);
       return response.data;

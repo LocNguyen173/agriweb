@@ -220,6 +220,7 @@ import CategoryGrid from '@/components/products/CategoryGrid.vue'
 import Error from '@/components/modal/Error.vue'
 import productApi from '@/shared/api/productApi'
 import productCategoryApi from '@/shared/api/productCategoryApi'
+import { useMockData } from '@/shared/config/mockMode'
 import { getCategoryIcon } from '@/shared/constants/categoryIcons'
 import {
   productCategories as mockProductCategories,
@@ -387,6 +388,11 @@ export default {
     },
 
     async fetchCategory() {
+      if (useMockData) {
+        this.useMockCategoryFallback()
+        return
+      }
+
       try {
         // Gọi API thực tế để lấy category theo ID
         const category = await productCategoryApi.getCategoryById(this.categoryId)
@@ -425,6 +431,16 @@ export default {
     },
     
     async fetchProducts() {
+      if (useMockData) {
+        this.products = getProductsByCategoryId(this.categoryId)
+        if (this.products.length === 0) {
+          this.products = mockProducts.map(normalizeProduct)
+        }
+        this.filteredProducts = [...this.products]
+        this.applySorting()
+        return
+      }
+
       try {
         this.isLoading = true
         
@@ -475,6 +491,13 @@ export default {
     },
     
     async fetchRelatedCategories() {
+      if (useMockData) {
+        this.relatedCategories = mockProductCategories
+          .filter(category => category._id !== this.categoryId)
+          .slice(0, 4)
+        return
+      }
+
       try {
         // Lấy tất cả categories và loại trừ category hiện tại
         const allCategories = await productCategoryApi.getAllCategories()

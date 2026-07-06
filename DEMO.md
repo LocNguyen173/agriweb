@@ -28,6 +28,7 @@ Update the important values:
 - `MONGO_URI`: MongoDB connection string.
 - `JWT_SECRET`: a long random secret. Do not commit it to git.
 - `VUE_APP_API_URL`: backend URL. Use `http://localhost:3000` for local demo.
+- `VUE_APP_USE_MOCK_DATA`: set to `true` for portfolio or recruiter previews without a backend.
 - `VUE_APP_TINYMCE_API_KEY`: TinyMCE API key for the admin blog editor.
 - `EMAIL_USER` and `EMAIL_PASS`: email address and app password for the contact form.
 - `FIREBASE_SERVICE_ACCOUNT`: one-line Firebase service account JSON for production.
@@ -104,6 +105,14 @@ Products and blogs have mock fallback data in:
 - `src/shared/mockData/blogs.js`
 
 If the backend has no data or the API request fails, the frontend still displays mock data from local assets, so the demo does not show empty pages.
+
+For Vercel preview deployments without backend environment variables, set:
+
+```text
+VUE_APP_USE_MOCK_DATA=true
+```
+
+When this flag is enabled, the products and blogs pages skip API calls and render mock data immediately. The main product, blog, and category read APIs also return mock data, which keeps public preview pages and admin list/dashboard views usable without waiting for backend requests to fail.
 
 ## 8. Common issues
 
